@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood Music Recommender</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#0f172a;color:#fff;text-align:center}
+header{padding:20px;font-size:24px;font-weight:600}
+.container{padding:40px}
+
+.moods button{
+  margin:10px;
+  padding:15px 25px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  background:#1e293b;
+  color:#fff;
+  transition:0.3s;
+}
+.moods button:hover{background:#38bdf8;color:#000}
+
+#result{margin-top:30px}
+iframe{margin-top:20px;border-radius:10px}
+</style>
+</head>
+
+<body>
+<header>🎵 Mood Music Recommender</header>
+
+<div class="container">
+  <h2>Select Your Mood</h2>
+
+  <div class="moods">
+    <button onclick="showMusic('happy')">😊 Happy</button>
+    <button onclick="showMusic('sad')">😢 Sad</button>
+    <button onclick="showMusic('focus')">🎯 Focus</button>
+    <button onclick="showMusic('angry')">😡 Angry</button>
+  </div>
+
+  <div id="result"></div>
+</div>
+
+<script>
+const music = {
+  happy: {
+    text: "Enjoy these happy vibes!",
+    link: "https://www.youtube.com/embed/ZbZSe6N_BXs"
+  },
+  sad: {
+    text: "Relax with calm music",
+    link: "https://www.youtube.com/embed/2Vv-BfVoq4g"
+  },
+  focus: {
+    text: "Stay focused with this track",
+    link: "https://www.youtube.com/embed/5qap5aO4i9A"
+  },
+  angry: {
+    text: "Release your energy",
+    link: "https://www.youtube.com/embed/fLexgOxsZu0"
+  }
+};
+
+function showMusic(mood){
+  const data = music[mood];
+  document.body.style.background = mood === 'happy' ? '#facc15' : mood === 'sad' ? '#1e3a8a' : mood === 'focus' ? '#065f46' : '#7f1d1d';
+
+  document.getElementById('result').innerHTML = `
+    <h3>${data.text}</h3>
+    <iframe width="300" height="170" src="${data.link}" frameborder="0" allowfullscreen></iframe>
+  `;
+}
+</script>
+
+</body>
+</html>
